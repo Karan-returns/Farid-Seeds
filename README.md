@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FaridSeeds
 
-## Getting Started
+Production-ready plant & seed e-commerce + garden services platform (Ugaoo-parity), built with **Next.js 15**, **MongoDB (Mongoose)**, **Auth.js**, and **Razorpay**.
 
-First, run the development server:
+## Quick start
 
 ```bash
+# Start MongoDB
+docker compose up -d
+# or: npm run db:up
+
+cp .env.example .env   # already present for local
+
+npm install
+npm run seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Admin control panel (non-technical)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000/admin](http://localhost:3000/admin) after signing in as admin.
 
-## Learn More
+| Task | Where |
+|------|--------|
+| Add / edit / delete products + photos | **Products** |
+| Write / publish blog posts | **Blog** |
+| Pack & ship orders | **Orders** |
+| Garden service call-backs | **Enquiries** |
 
-To learn more about Next.js, take a look at the following resources:
+Photos upload to `public/uploads` (JPG/PNG/WEBP, max 5 MB).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Demo admin: `admin@faridseeds.com` / `admin123`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Next.js App Router + TypeScript + Tailwind CSS
+- MongoDB via Mongoose
+- Auth.js (email/password + phone OTP)
+- Razorpay (with local mock when keys are placeholders)
+- Upstash Redis (in-memory fallback for OTP/rate limits)
+- Sentry instrumentation (optional via `SENTRY_DSN`)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Key routes
+
+- `/` storefront home
+- `/plants`, `/seeds`, `/pots`, `/plant-care` catalogs
+- `/products/[slug]` PDP
+- `/cart`, `/checkout`
+- `/garden-services` services landing + lead form
+- `/admin` catalog, orders, leads
+- `/blog`, `/offers`, `/gift-cards`, `/locate-store`, `/track-order`
+
+## Scripts
+
+- `npm run seed` — seed MongoDB
+- `npm test` — unit tests (pricing/stock)
+- `npm run test:e2e` — Playwright smoke tests
+- `npm run build` — production build
+
+## Environment
+
+See `.env.example` for `MONGODB_URI`, Razorpay, Redis, Resend, MSG91, and Sentry.

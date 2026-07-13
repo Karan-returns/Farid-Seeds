@@ -1,0 +1,11 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: faridseeds-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - faridseeds_mongo_data:/data/db
+
+volumes:
+  faridseeds_mongo_data:
